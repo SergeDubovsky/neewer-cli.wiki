@@ -24,3 +24,20 @@ neewer-cli --preset all_off
 ```bash
 neewer-cli --light group:studio --mode CCT --temp 5600 --bri 30
 ```
+
+5. Use persistent low-latency mode when running many commands:
+
+```bash
+neewer-cli --serve --light group:studio --skip-discovery --debug
+```
+
+Interactive commands in serve mode:
+
+- `on`
+- `off`
+- `cct <temp> <bri> [gm]`
+- `hsi <hue> <sat> <bri>`
+- `scene <effect> <bri>`
+- `preset <name>`
+- `help`
+- `exit`

@@ -49,9 +49,12 @@ High-level execution path:
 4. Discovery path is chosen:
    - scan path via `discover_with_retries(...)`, or
    - static path via `--skip-discovery` with config-defined MACs.
+5. Optional handle resolution in skip-discovery path:
+   - `resolve_static_ble_devices(...)` performs a short filtered scan (`resolve_timeout`) and attaches `BLEDevice` handles when available.
 5. Connect to each target with retries.
-6. Build command(s), send for `passes` iterations with bounded concurrency.
+6. Build command(s), send via adaptive retry (`send_command_adaptive`) for up to `passes` attempts.
 7. Disconnect cleanly and compute final status code.
+8. In `--serve` mode, connections stay open and commands are accepted from stdin until `exit`.
 
 ## Configuration Semantics
 
@@ -175,12 +178,14 @@ Validation uses `ConfigError` for user-actionable failures:
 Key knobs:
 
 - `--scan-timeout`, `--scan-attempts`
+- `--resolve-timeout`
 - `--connect-timeout`, `--connect-retries`
 - `--write-retries`
 - `--passes`
 - `--parallel`
 - `--settle-ms`
 - `--skip-discovery`
+- `--serve`
 
 Recommended for stable fixed rigs:
 

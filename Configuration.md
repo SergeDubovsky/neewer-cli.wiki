@@ -34,6 +34,7 @@ Example:
   "defaults": {
     "scan_timeout": 3,
     "scan_attempts": 2,
+    "resolve_timeout": 2.0,
     "connect_retries": 3,
     "write_retries": 2,
     "passes": 2,
@@ -46,6 +47,7 @@ Example:
 Useful defaults for reliability:
 
 - `scan_attempts`: `2-4`
+- `resolve_timeout`: `1-3` (short BLE handle resolve scan for skip-discovery path)
 - `connect_retries`: `3-4`
 - `write_retries`: `2-3`
 - `passes`: `2-3`
@@ -170,8 +172,28 @@ Best practice:
 1. Keep a complete `lights` block.
 2. Use presets with `lights` or `per_light`.
 3. Set `skip_discovery: true` in `defaults` for your stable setup.
+4. Keep `resolve_timeout` enabled so configured addresses are resolved to BLE handles quickly.
 
 This gives the lowest latency and most deterministic behavior.
+
+## Serve Mode
+
+Use `--serve` to keep connections open and send multiple commands without reconnecting:
+
+```bash
+neewer-cli --serve --light group:studio --skip-discovery --debug
+```
+
+Supported interactive commands:
+
+- `on`
+- `off`
+- `cct <temp> <bri> [gm]`
+- `hsi <hue> <sat> <bri>`
+- `scene <effect> <bri>`
+- `preset <name>`
+- `help`
+- `exit`
 
 ## Full Example
 
@@ -180,6 +202,7 @@ This gives the lowest latency and most deterministic behavior.
   "defaults": {
     "scan_timeout": 3,
     "scan_attempts": 2,
+    "resolve_timeout": 2.0,
     "connect_retries": 4,
     "write_retries": 3,
     "passes": 3,
