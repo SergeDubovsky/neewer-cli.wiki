@@ -8,6 +8,22 @@
 - Developer internals: [Developer Guide](Developer-Guide)
 - Source repository: https://github.com/SergeDubovsky/neewer-cli
 
+## Installation
+
+Install from PyPI (recommended):
+
+```bash
+python -m pip install --user pipx
+python -m pipx ensurepath
+pipx install neewer-cli
+```
+
+Alternative:
+
+```bash
+python -m pip install --user neewer-cli
+```
+
 ## Typical User Flow
 
 1. Copy `neewer.example.json` to `~/.neewer` (Windows: `%USERPROFILE%\.neewer`).

@@ -228,7 +228,19 @@ Triggered by tag (`v*`) or manual dispatch with `tag` input:
 2. runs same quality gate as CI
 3. builds wheel + sdist
 4. uploads artifacts
-5. publishes GitHub Release with assets
+5. publishes to TestPyPI via OIDC Trusted Publishing (`testpypi` environment)
+6. publishes to PyPI via OIDC Trusted Publishing (`pypi` environment)
+7. publishes GitHub Release with assets
+
+Trusted Publishing requirements:
+
+- Add pending publisher in TestPyPI and PyPI for:
+  - owner: `SergeDubovsky`
+  - repository: `neewer-cli`
+  - workflow: `.github/workflows/release.yml`
+  - environment: `testpypi` (TestPyPI) / `pypi` (PyPI)
+- No PyPI tokens are required in GitHub secrets.
+- Use environment protection rules/reviewers on `pypi` for production gate.
 
 ## Contributor Change Checklist
 
