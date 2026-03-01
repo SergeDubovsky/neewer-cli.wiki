@@ -16,8 +16,10 @@ Primary source repository: https://github.com/SergeDubovsky/neewer-cli
 
 - `neewer_cli.py`: main runtime (single-file core)
 - `neewer_config_cli.py`: interactive configuration wizard (`neewer-config`)
+- `neewer_config_tui.py`: Textual TUI config editor (`neewer-config-tui`)
 - `tests/test_neewer_cli.py`: unit tests and behavior regressions
 - `tests/test_neewer_config_cli.py`: wizard and config-editor regression tests
+- `tests/test_neewer_config_tui.py`: TUI helper and validation tests
 - `.github/workflows/ci.yml`: lint/type/test/build checks on push/PR
 - `.github/workflows/release.yml`: tag-driven release pipeline
 - `pyproject.toml`: package metadata, dependencies, tool config
@@ -133,6 +135,11 @@ Wizard temperature behavior:
 - user input accepts both Kelvin (`5600`) and shorthand (`56`)
 - wizard writes Kelvin values into preset fields for readability
 
+TUI temperature behavior:
+
+- `neewer-config-tui` accepts both `5600` and shorthand `56`
+- TUI normalizes shorthand to Kelvin before writing overrides
+
 ## Protocol and Payload Internals
 
 Core command bytes are built by `calculate_bytestring(...)`, then transformed per light by `build_payload_sequence(...)`.
@@ -213,6 +220,7 @@ Coverage areas include:
 - protocol payload generation behavior
 - interactive wizard back-navigation and prompt handling
 - preset CCT editing and per-light override mutation
+- TUI parsing and preset/light candidate resolution helpers
 - async main flow exit codes and regression paths
 
 BLE I/O paths are tested via monkeypatched/fake clients, not physical devices in CI.

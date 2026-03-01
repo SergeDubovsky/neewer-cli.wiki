@@ -44,6 +44,32 @@ Temperature input behavior in wizard:
 - accepts protocol shorthand (`56`) and converts to Kelvin
 - defaults are shown in Kelvin for readability
 
+## Text UI Config Utility
+
+Use `neewer-config-tui` for keyboard-first preset editing in a Textual TUI.
+
+```bash
+neewer-config-tui
+neewer-config-tui --config ~/.neewer
+```
+
+Main TUI operations:
+
+- select preset and target light
+- edit per-light CCT values (`temp`, `bri`, `gm`)
+- remove per-light override
+- save or reload config
+
+Keyboard shortcuts:
+
+- `Ctrl+S`: save file
+- `Ctrl+R`: reload from disk
+- `q`: quit (`q` twice if unsaved changes exist)
+
+Dependency note:
+
+- If missing, install with `pip install "neewer-cli[tui]"` or `pip install textual`.
+
 ## Precedence Rules
 
 Effective values are applied in this order:

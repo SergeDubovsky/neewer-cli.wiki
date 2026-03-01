@@ -26,27 +26,34 @@ python -m pip install --user neewer-cli
 
 ## Typical User Flow
 
-1. Run the interactive config wizard:
+1. Run the Text UI config editor (recommended onboarding):
+
+```bash
+neewer-config-tui
+```
+
+2. Use the keyboard to select presets/lights and edit per-light CCT overrides quickly.
+3. Optionally use the interactive wizard for scan-driven setup:
 
 ```bash
 neewer-config
 ```
 
-2. The wizard scans lights, helps assign names, builds groups, and creates presets.
-3. Use presets:
+4. The wizard scans lights, helps assign names, builds groups, and creates presets.
+5. Use presets:
 
 ```bash
 neewer-cli --preset all_on
 neewer-cli --preset all_off
 ```
 
-4. Use direct command overrides when needed:
+6. Use direct command overrides when needed:
 
 ```bash
 neewer-cli --light group:studio --mode CCT --temp 5600 --bri 30
 ```
 
-5. Use persistent low-latency mode when running many commands:
+7. Use persistent low-latency mode when running many commands:
 
 ```bash
 neewer-cli --serve --light group:studio --skip-discovery --debug
