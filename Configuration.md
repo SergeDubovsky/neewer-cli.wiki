@@ -12,6 +12,38 @@
 
 If the default file does not exist, the CLI continues with built-in defaults.
 
+## Interactive Config Utility
+
+Use `neewer-config` to create and maintain config files without manual JSON/YAML editing.
+
+Common invocations:
+
+```bash
+neewer-config
+neewer-config --config ~/.neewer
+neewer-config --scan-timeout 8 --scan-attempts 4 --debug
+```
+
+Wizard top-level actions include:
+
+- onboard lights (detailed scan, metadata, groups, on/off/setup presets)
+- edit preset CCT per light
+- add/remove light in existing presets
+- move light between presets
+- create brand-new presets
+
+Navigation behavior:
+
+- press `Esc` to go back one step
+- text aliases `back`, `b`, and `..` also go back
+- `Ctrl+C` exits the utility immediately
+
+Temperature input behavior in wizard:
+
+- accepts Kelvin values (`5600`)
+- accepts protocol shorthand (`56`) and converts to Kelvin
+- defaults are shown in Kelvin for readability
+
 ## Precedence Rules
 
 Effective values are applied in this order:
@@ -162,6 +194,17 @@ Example:
 ```
 
 If `--light` is not explicitly passed, per-light preset addresses are used automatically.
+
+### Editing preset CCT per light
+
+The wizard action "Edit preset CCT for a light" updates `presets.<name>.per_light.<MAC>` with:
+
+- `mode: CCT`
+- `temp`
+- `bri`
+- `gm`
+
+If a preset is power-only (`power: ON` or `power: OFF`), the wizard can convert it to CCT-capable before adding per-light overrides.
 
 ## Skip Discovery for Speed
 

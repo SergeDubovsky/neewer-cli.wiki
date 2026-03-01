@@ -15,7 +15,9 @@ Primary source repository: https://github.com/SergeDubovsky/neewer-cli
 ## Repository Layout
 
 - `neewer_cli.py`: main runtime (single-file core)
+- `neewer_config_cli.py`: interactive configuration wizard (`neewer-config`)
 - `tests/test_neewer_cli.py`: unit tests and behavior regressions
+- `tests/test_neewer_config_cli.py`: wizard and config-editor regression tests
 - `.github/workflows/ci.yml`: lint/type/test/build checks on push/PR
 - `.github/workflows/release.yml`: tag-driven release pipeline
 - `pyproject.toml`: package metadata, dependencies, tool config
@@ -125,6 +127,12 @@ Temperature parsing behavior:
 - Kelvin-style input (e.g. `5600`) is converted to protocol-scale
 - conversion applies only for values `>= 1000`
 
+Wizard temperature behavior:
+
+- `neewer-config` displays defaults in Kelvin (`5600`)
+- user input accepts both Kelvin (`5600`) and shorthand (`56`)
+- wizard writes Kelvin values into preset fields for readability
+
 ## Protocol and Payload Internals
 
 Core command bytes are built by `calculate_bytestring(...)`, then transformed per light by `build_payload_sequence(...)`.
@@ -203,6 +211,8 @@ Coverage areas include:
 - config normalization and load failures
 - base command and per-light command mapping
 - protocol payload generation behavior
+- interactive wizard back-navigation and prompt handling
+- preset CCT editing and per-light override mutation
 - async main flow exit codes and regression paths
 
 BLE I/O paths are tested via monkeypatched/fake clients, not physical devices in CI.

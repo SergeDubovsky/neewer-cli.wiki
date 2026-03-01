@@ -26,8 +26,13 @@ python -m pip install --user neewer-cli
 
 ## Typical User Flow
 
-1. Copy `neewer.example.json` to `~/.neewer` (Windows: `%USERPROFILE%\.neewer`).
-2. Define your `lights`, `groups`, and `presets`.
+1. Run the interactive config wizard:
+
+```bash
+neewer-config
+```
+
+2. The wizard scans lights, helps assign names, builds groups, and creates presets.
 3. Use presets:
 
 ```bash
